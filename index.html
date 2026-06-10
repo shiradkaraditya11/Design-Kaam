@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sassy Social Posts – Preview</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: #08040f;
+    color: #fff;
+    scroll-behavior: smooth;
+  }
+
+  /* ── Header ── */
+  header {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(8, 4, 15, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid #2a1550;
+    padding: 14px 40px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  header h1 { font-size: 1.1rem; font-weight: 700; letter-spacing: 0.02em; }
+  header h1 span { color: #a855f7; }
+  nav { display: flex; gap: 6px; flex-wrap: wrap; }
+  nav a {
+    color: #9ca3af; font-size: 0.78rem; font-weight: 500;
+    text-decoration: none; padding: 5px 10px; border-radius: 6px;
+    border: 1px solid transparent; transition: all 0.15s;
+  }
+  nav a:hover { color: #fff; border-color: #4b1fa8; background: #1a0b30; }
+
+  /* ── Main ── */
+  main { max-width: 900px; margin: 0 auto; padding: 60px 24px 100px; }
+
+  /* ── Section ── */
+  .post-section {
+    margin-bottom: 80px;
+    scroll-margin-top: 80px;
+  }
+
+  .post-header {
+    display: flex; align-items: baseline; gap: 14px; margin-bottom: 20px;
+  }
+  .post-number {
+    font-size: 3rem; font-weight: 800; line-height: 1;
+    color: #3b1478; letter-spacing: -0.03em;
+    min-width: 52px;
+  }
+  .post-meta { display: flex; flex-direction: column; gap: 4px; }
+  .post-theme {
+    font-size: 0.75rem; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.1em; color: #a855f7;
+  }
+  .post-title { font-size: 1.3rem; font-weight: 700; color: #f3e8ff; }
+
+  /* ── Image wrapper ── */
+  .img-wrap {
+    border-radius: 16px; overflow: hidden;
+    border: 1px solid #2a1550;
+    box-shadow: 0 0 60px rgba(124, 58, 237, 0.15);
+    background: #110820;
+    line-height: 0;
+  }
+  .img-wrap img {
+    width: 100%; display: block;
+    transition: transform 0.3s ease;
+  }
+  .img-wrap:hover img { transform: scale(1.01); }
+
+  .img-error {
+    padding: 60px 24px; text-align: center;
+    color: #6b4fa0; font-size: 0.9rem;
+  }
+
+  /* ── Download chip ── */
+  .dl-link {
+    display: inline-block; margin-top: 14px;
+    background: #1e0d3a; border: 1px solid #4b1fa8;
+    color: #c084fc; font-size: 0.8rem; font-weight: 600;
+    padding: 7px 16px; border-radius: 8px; text-decoration: none;
+    transition: all 0.15s;
+  }
+  .dl-link:hover { background: #2d1254; color: #e9d5ff; }
+
+  /* ── Divider ── */
+  .divider {
+    height: 1px; background: linear-gradient(to right, transparent, #2a1550, transparent);
+    margin-bottom: 80px;
+  }
+
+  /* ── Footer ── */
+  footer {
+    text-align: center; padding: 32px;
+    color: #4b1fa8; font-size: 0.8rem; border-top: 1px solid #150a28;
+  }
+  footer span { color: #7c3aed; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1><span>sassy</span>.work — Social Posts</h1>
+  <nav>
+    <a href="#post-1">1</a><a href="#post-2">2</a><a href="#post-3">3</a>
+    <a href="#post-4">4</a><a href="#post-5">5</a><a href="#post-6">6</a>
+    <a href="#post-7">7</a><a href="#post-8">8</a><a href="#post-9">9</a>
+    <a href="#post-10">10</a>
+  </nav>
+</header>
+
+<main id="posts-container"></main>
+
+<footer>Generated for <span>sassy.work</span> · 10 posts · June 2026</footer>
+
+<script>
+const posts = [
+  { num: 1,  theme: "Fear Hook",          title: "The Silent Resignation",        file: "Post_1_Fear_Hook.png",           url: "https://export-download.canva.com/RJoGk/DAHML3RJoGk/-1/0/0001-4229386033922271060.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAQYCGKMUH5AO7UJ26%2F20260610%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260610T102036Z&X-Amz-Expires=28314&X-Amz-Signature=627b9b43d77132f28ae648a30b0c71bff7fd797fdff587f1a5080e76e4ae59c6&X-Amz-SignedHeaders=host%3Bx-amz-expected-bucket-owner&response-expires=Wed%2C%2010%20Jun%202026%2018%3A12%3A30%20GMT" },
+  { num: 2,  theme: "Product Beauty",     title: "This Is What HR Software Looks Like When Someone Actually Cares", file: "Post_2_Product_Beauty.png", url: "https://export-download.canva.com/apv6w/DAHML7apv6w/-1/0/0001-1014941799230265463.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAQYCGKMUH5AO7UJ26%2F20260610%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260610T135656Z&X-Amz-Expires=15216&X-Amz-Signature=ba6912c74460a2cdaae310068a5117d109e7c4eedb323759ef06c5378124f130&X-Amz-SignedHeaders=host%3Bx-amz-expected-bucket-owner&response-expires=Wed%2C%2010%20Jun%202026%2018%3A10%3A32%20GMT" },
+  { num: 3,  theme: "Competitor Conquest", title: "The Switch",                   file: "Post_3_Competitor_Conquest.png",  url: "https://export-download.canva.com/bw4ak/DAHML5bw4ak/-1/0/0001-7262560381782375128.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAQYCGKMUH5AO7UJ26%2F20260609%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260609T203005Z&X-Amz-Expires=78824&X-Amz-Signature=db3c8c5debf81047c7a990d89236c91d8e8ffea74798f6443dec626bd3f4d43a&X-Amz-SignedHeaders=host%3Bx-amz-expected-bucket-owner&response-expires=Wed%2C%2010%20Jun%202026%2018%3A23%3A49%20GMT" },
+  { num: 4,  theme: "Gamification",       title: "Work That Feels Like a Game",   file: "Post_4_Gamification.png",         url: "https://export-download.canva.com/FY2t8/DAHMMKFY2t8/-1/0/0001-7908826927196304407.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAQYCGKMUH5AO7UJ26%2F20260609%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260609T175119Z&X-Amz-Expires=86866&X-Amz-Signature=7d2f5771e589e1d2157cb86aeee3e6ddbd48de620c604751e238f21d3e860c87&X-Amz-SignedHeaders=host%3Bx-amz-expected-bucket-owner&response-expires=Wed%2C%2010%20Jun%202026%2017%3A59%3A05%20GMT" },
+  { num: 5,  theme: "AI Assistant",       title: "The Assistant That Actually Does Things", file: "Post_5_AI_Assistant.png", url: "https://export-download.canva.com/cW7_g/DAHMMJcW7_g/-1/0/0001-3468277696853654419.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAQYCGKMUH5AO7UJ26%2F20260610%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260610T132302Z&X-Amz-Expires=16761&X-Amz-Signature=96c9f0542156d24a9d358ac6c007c69d80d1d4b2b49afb5127344b126b6e307f&X-Amz-SignedHeaders=host%3Bx-amz-expected-bucket-owner&response-expires=Wed%2C%2010%20Jun%202026%2018%3A02%3A23%20GMT" },
+  { num: 6,  theme: "Burnout Detection",  title: "See It Before It Happens",      file: "Post_6_Burnout_Detection.png",    url: "https://export-download.canva.com/EIRtI/DAHMMEEIRtI/-1/0/0001-6315678561463238575.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAQYCGKMUH5AO7UJ26%2F20260609%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260609T205413Z&X-Amz-Expires=75558&X-Amz-Signature=175d463d3ca7f622d5cc30712c19edecd1761bab8ff1b3b4e5eeb37d831e763b&X-Amz-SignedHeaders=host%3Bx-amz-expected-bucket-owner&response-expires=Wed%2C%2010%20Jun%202026%2017%3A53%3A31%20GMT" },
+  { num: 7,  theme: "Indian Payroll",     title: "Payroll That Actually Understands India", file: "Post_7_Indian_Payroll.png", url: "https://export-download.canva.com/X8F-E/DAHMMGX8F-E/-1/0/0001-6901146513180932571.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAQYCGKMUH5AO7UJ26%2F20260610%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260610T061154Z&X-Amz-Expires=41730&X-Amz-Signature=fdacce6a298d0d557104f06fb2c8fc48210439573622e8dc1e100b0a0ca8dd4b&X-Amz-SignedHeaders=host%3Bx-amz-expected-bucket-owner&response-expires=Wed%2C%2010%20Jun%202026%2017%3A47%3A24%20GMT" },
+  { num: 8,  theme: "Wellness",           title: "Work That Cares Back",          file: "Post_8_Wellness.png",             url: "https://export-download.canva.com/bEcW8/DAHMMAbEcW8/-1/0/0001-1098258393639762260.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAQYCGKMUH5AO7UJ26%2F20260610%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260610T033902Z&X-Amz-Expires=50503&X-Amz-Signature=066fe4c284ad8a869bd6eaef2ef755bca61b5ded827085852ee7474dcfdeea6c&X-Amz-SignedHeaders=host%3Bx-amz-expected-bucket-owner&response-expires=Wed%2C%2010%20Jun%202026%2017%3A40%3A45%20GMT" },
+  { num: 9,  theme: "Meme / Culture",     title: "Every HR Person Ever",          file: "Post_9_Meme.png",                 url: "https://export-download.canva.com/96lYY/DAHMMO96lYY/-1/0/0001-6132156874376263010.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAQYCGKMUH5AO7UJ26%2F20260609%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260609T210943Z&X-Amz-Expires=76134&X-Amz-Signature=843ccdb32e82f4fad6455cc1a36136e5bdf252b54e479c69b416538ba64ae057&X-Amz-SignedHeaders=host%3Bx-amz-expected-bucket-owner&response-expires=Wed%2C%2010%20Jun%202026%2018%3A18%3A37%20GMT" },
+  { num: 10, theme: "Thought Leadership", title: "The Question Every CHRO Should Be Asking", file: "Post_10_Thought_Leadership.png", url: "https://export-download.canva.com/IJ6UI/DAHMMDIJ6UI/-1/0/0001-258337064442221154.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAQYCGKMUH5AO7UJ26%2F20260609%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260609T165907Z&X-Amz-Expires=89241&X-Amz-Signature=de40c8609ba6815e9625bee36b82332adc413e7d295b5abdc00d233dc8ad2af3&X-Amz-SignedHeaders=host%3Bx-amz-expected-bucket-owner&response-expires=Wed%2C%2010%20Jun%202026%2017%3A46%3A28%20GMT" },
+];
+
+const container = document.getElementById('posts-container');
+
+posts.forEach((p, i) => {
+  const section = document.createElement('div');
+  section.className = 'post-section';
+  section.id = `post-${p.num}`;
+
+  section.innerHTML = `
+    <div class="post-header">
+      <div class="post-number">${String(p.num).padStart(2,'0')}</div>
+      <div class="post-meta">
+        <div class="post-theme">${p.theme}</div>
+        <div class="post-title">${p.title}</div>
+      </div>
+    </div>
+    <div class="img-wrap">
+      <img src="${p.url}" alt="${p.title}" loading="lazy"
+           onerror="this.parentElement.innerHTML='<div class=\\'img-error\\'>Image link expired — re-export from Canva to refresh.</div>'">
+    </div>
+    <a class="dl-link" href="${p.url}" download="${p.file}" target="_blank">⬇ Save PNG</a>
+    ${i < posts.length - 1 ? '' : ''}
+  `;
+
+  container.appendChild(section);
+
+  if (i < posts.length - 1) {
+    const div = document.createElement('div');
+    div.className = 'divider';
+    container.appendChild(div);
+  }
+});
+</script>
+</body>
+</html>
